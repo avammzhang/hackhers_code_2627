@@ -82,7 +82,7 @@ import launchpad.movement.mecanum.MecanumDriver;
         public void loop() {
 
             //determines the inputs of the gamepad
-            double y = gamepad1.left_stick_y;
+            double y = -gamepad1.left_stick_y;
             double x = gamepad1.left_stick_x;
             double rx = gamepad1.right_stick_x;
 
@@ -105,20 +105,20 @@ import launchpad.movement.mecanum.MecanumDriver;
             }
             */
             if(gamepad1.b) {
-                fwl.setVelocity(-1400);
-                fwr.setPower(1400);
+                fwl.setVelocity(2400);
+                fwr.setVelocity(2400);
             } else if (gamepad1.x) {
-                fwl.setPower(-1400);
-                fwr.setPower(1400);
+                fwl.setVelocity(20);
+                fwr.setVelocity(20);
             } else{
-                fwl.setPower(0);
-                fwr.setPower(0);
+                fwl.setVelocity(0);
+                fwr.setVelocity(0);
             }
             //intake
             if (gamepad1.a) {
-                in.setPower(1400);
+                in.setVelocity(1400);
             } else {
-                in.setPower(0);
+                in.setVelocity(0);
             }
             driveOmni(y, rx, x);
         }
