@@ -82,8 +82,8 @@ import launchpad.movement.mecanum.MecanumDriver;
         public void loop() {
 
             //determines the inputs of the gamepad
-            double y = -gamepad1.left_stick_y;
-            double x = gamepad1.left_stick_x;
+            double y = gamepad1.left_stick_y;
+            double x = gamepad1.right_stick_x;
             double rx = gamepad1.right_stick_x;
 
             //flywheels
@@ -108,8 +108,8 @@ import launchpad.movement.mecanum.MecanumDriver;
                 fwl.setVelocity(2400);
                 fwr.setVelocity(2400);
             } else if (gamepad1.x) {
-                fwl.setVelocity(20);
-                fwr.setVelocity(20);
+                fwl.setVelocity(1000);
+                fwr.setVelocity(1000);
             } else{
                 fwl.setVelocity(0);
                 fwr.setVelocity(0);
